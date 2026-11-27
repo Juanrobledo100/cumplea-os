@@ -1,0 +1,47 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,500;1,9..144,700&family=DM+Sans:wght@400;500&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Temas: colores como "R G B" para que Tailwind pueda usar opacidades */
+@layer base {
+  :root, [data-tema="noche"] {
+    --bg: 43 16 51; --glow1: 122 42 108; --glow2: 194 69 106;
+    --acento: 255 179 193; --acento2: 255 211 182; --oro: 245 208 138;
+    --papel: 255 244 238; --tinta: 43 16 51; --texto: 255 244 238; --firma: 161 41 79;
+  }
+  [data-tema="atardecer"] {
+    --bg: 58 16 32; --glow1: 255 122 74; --glow2: 255 179 71;
+    --acento: 255 178 122; --acento2: 255 224 163; --oro: 255 211 110;
+    --papel: 255 241 224; --tinta: 58 16 32; --texto: 255 241 224; --firma: 179 50 31;
+  }
+  [data-tema="primavera"] {
+    --bg: 255 240 243; --glow1: 255 179 199; --glow2: 201 240 214;
+    --acento: 214 51 108; --acento2: 232 89 12; --oro: 184 134 11;
+    --papel: 255 255 255; --tinta: 74 24 48; --texto: 74 24 48; --firma: 214 51 108;
+  }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg text-texto font-sans leading-relaxed overflow-x-hidden transition-colors duration-700; }
+  :focus-visible { @apply outline outline-[3px] outline-offset-4 outline-oro; }
+}
+
+@layer components {
+  .reveal { @apply opacity-0 translate-y-6 transition duration-700; }
+  .reveal.visto { @apply opacity-100 translate-y-0; }
+  .btn { @apply mt-8 rounded-full bg-gradient-to-br from-acento2 to-acento px-7 py-3.5 text-base font-medium text-tinta shadow-lg shadow-acento/30 transition hover:-translate-y-0.5 hover:shadow-xl active:scale-95; }
+  .titulo { @apply mb-8 font-display text-3xl italic text-acento2 sm:text-4xl lg:text-5xl; }
+  .destello { @apply pointer-events-none fixed z-40 -m-1 h-2 w-2 animate-brilla rounded-full bg-oro; box-shadow: 0 0 10px rgb(var(--acento)); }
+}
+
+@layer utilities {
+  .perspective { perspective: 1000px; }
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .rotate-y-180 { transform: rotateY(180deg); }
+  .pt-safe { padding-top: max(env(safe-area-inset-top), 0px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
